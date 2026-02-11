@@ -1,4 +1,5 @@
 import { useState } from "react";
+import "./App.css";
 function App() {
   const [articles, setArticles] = useState([
     "Primo articolo",
@@ -18,7 +19,7 @@ function App() {
   };
 
   return (
-    <div>
+    <div className="container">
       <h1>Blog</h1>
 
       <ul>
@@ -29,12 +30,15 @@ function App() {
 
       <form onSubmit={handleSubmit}>
         <input
+          className="input"
           type="text"
           placeholder="Nuovo articolo"
           value={newArticle}
           onChange={(e) => setNewArticle(e.target.value)}
         />
-        <button type="submit">Aggiungi</button>
+        <button className="btn" type="submit">
+          Aggiungi
+        </button>
       </form>
     </div>
   );
